@@ -5,33 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
     <!-- ═══ SEO ═══ -->
-    <title>Flappy Bird PRO — Free Online Arcade Game by Md Shabbir Mia</title>
-    <meta name="description" content="Play Flappy Bird PRO free online! Features bird skins, daily rewards, leaderboards, achievements, and multiple themes. Made by Md Shabbir Mia." />
-    <meta name="keywords" content="Flappy Bird, HTML5 Game, Retro Arcade, Play Flappy Bird Online, Free Browser Game, Md Shabbir Mia" />
+    <title>Skyquill Dash — Free Online Arcade Game by Md Shabbir Mia</title>
+    <meta name="description" content="Pilot a swift sky-courier through floating pylons in Skyquill Dash! Features original glider skins, daily rewards, leaderboards, achievements, and scenic worlds." />
+    <meta name="keywords" content="Skyquill Dash, HTML5 Game, Arcade Sky Runner, Free Browser Game, Canvas Game, Md Shabbir Mia" />
     <meta name="author" content="Md Shabbir Mia" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://flappybirdpro.netlify.app/" />
 
     <!-- ═══ Open Graph (Social Sharing Preview) ═══ -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Flappy Bird PRO — Free Online Arcade Game" />
-    <meta property="og:description" content="Tap to fly! Dodge pipes, collect coins, unlock skins & set high scores. Play free in your browser — made by Md Shabbir Mia." />
-    <meta property="og:image" content="https://flappybirdpro.netlify.app/og-image.png" />
-    <meta property="og:url" content="https://flappybirdpro.netlify.app/" />
-    <meta property="og:site_name" content="Flappy Bird PRO" />
+    <meta property="og:title" content="Skyquill Dash — Free Online Arcade Game" />
+    <meta property="og:description" content="Tap to boost! Weave through floating sky-pylons, gather star tokens, unlock original skins & beat your best score." />
+    <meta property="og:site_name" content="Skyquill Dash" />
 
     <!-- ═══ Twitter Card ═══ -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Flappy Bird PRO — Free Online Arcade Game" />
-    <meta name="twitter:description" content="Tap to fly! Dodge pipes, collect coins & unlock bird skins. Play free now!" />
-    <meta name="twitter:image" content="https://flappybirdpro.netlify.app/og-image.png" />
+    <meta name="twitter:title" content="Skyquill Dash — Free Online Arcade Game" />
+    <meta name="twitter:description" content="Tap to boost! Weave through floating sky-pylons, collect star tokens & unlock glider skins." />
 
     <!-- ═══ PWA ═══ -->
     <link rel="manifest" href="./manifest.json" />
-    <meta name="theme-color" content="#1a0f30" />
+    <meta name="theme-color" content="#0f2027" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Flappy PRO" />
+    <meta name="apple-mobile-web-app-title" content="Skyquill" />
 
     <!-- ═══ Favicon ═══ -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -49,13 +45,12 @@
     {
       "@context": "https://schema.org",
       "@type": "VideoGame",
-      "name": "Flappy Bird PRO",
-      "description": "A professional browser-based Flappy Bird clone with skins, achievements, leaderboards and daily rewards.",
+      "name": "Skyquill Dash",
+      "description": "An original browser-based arcade sky-runner featuring glider skins, achievements, leaderboards, and daily rewards.",
       "author": { "@type": "Person", "name": "Md Shabbir Mia" },
       "genre": "Arcade",
       "gamePlatform": "Web Browser",
-      "operatingSystem": "Any",
-      "url": "https://flappybirdpro.netlify.app/"
+      "operatingSystem": "Any"
     }
     </script>
 
@@ -97,8 +92,8 @@
 
       <!-- Game Title Above Canvas -->
       <div class="page-header">
-        <h1 class="page-title">FLAPPY BIRD <span class="page-pro">PRO</span></h1>
-        <p class="page-subtitle">Tap · Fly · Survive</p>
+        <h1 class="page-title">SKYQUILL <span class="page-pro">DASH</span></h1>
+        <p class="page-subtitle">Tap · Glide · Dash</p>
       </div>
 
       <!-- ═══ MAIN GAME CONTAINER ═══ -->
@@ -110,7 +105,7 @@
         <!-- Loading Screen -->
         <div id="loading-screen">
 
-          <div class="loading-title">FLAPPY BIRD PRO</div>
+          <div class="loading-title">SKYQUILL DASH</div>
           <div class="loading-bar-wrap">
             <div class="loading-bar" id="loading-bar"></div>
           </div>
@@ -141,8 +136,8 @@
         <!-- 1. MAIN MENU SCREEN -->
         <section id="menu-screen" class="ui-screen">
           <div class="logo-area">
-            <canvas id="menu-hero-bird" width="96" height="96" class="hero-icon" aria-label="Flappy Bird Hero" style="width: 88px; height: 88px; margin-bottom: 6px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));"></canvas>
-            <h2 class="game-title">FLAPPY BIRD <span class="logo-pro">PRO</span></h2>
+            <canvas id="menu-hero-bird" width="96" height="96" class="hero-icon" aria-label="Skyquill Courier Hero" style="width: 88px; height: 88px; margin-bottom: 6px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));"></canvas>
+            <h2 class="game-title">SKYQUILL <span class="logo-pro">DASH</span></h2>
             <p class="logo-by">by <strong>Md Shabbir Mia</strong></p>
           </div>
 
@@ -374,41 +369,41 @@
                 </div>
               </div>
 
-              <!-- Card form (Visible by default) -->
+              <!-- Card form (simulated checkout, no real payment processing) -->
               <div class="payment-form-box" id="pay-form-card">
                 <div class="form-group-wrap">
-                  <input type="text" id="chk-card-name" class="checkout-input-field" placeholder="Cardholder Name" value="Md Shabbir Mia" />
+                  <input type="text" id="chk-card-name" class="checkout-input-field" placeholder="Cardholder Name (demo only)" autocomplete="off" />
                 </div>
                 <div class="form-group-wrap">
-                  <input type="text" id="chk-card-number" class="checkout-input-field" placeholder="Card Number" value="4111 2222 3333 4444" />
+                  <input type="text" id="chk-card-number" class="checkout-input-field" placeholder="0000 0000 0000 0000 (demo only)" autocomplete="off" />
                 </div>
                 <div class="form-row-double">
-                  <input type="text" id="chk-card-expiry" class="checkout-input-field" placeholder="MM/YY" value="12/29" />
-                  <input type="text" id="chk-card-cvc" class="checkout-input-field" placeholder="CVC" value="123" />
+                  <input type="text" id="chk-card-expiry" class="checkout-input-field" placeholder="MM/YY" autocomplete="off" />
+                  <input type="text" id="chk-card-cvc" class="checkout-input-field" placeholder="CVC" autocomplete="off" />
                 </div>
               </div>
 
               <!-- PayPal mock info -->
               <div class="payment-form-box hidden" id="pay-form-paypal">
                 <div class="mock-provider-info">
-                  <p>You will be redirected to PayPal sandbox to complete your purchase of <strong id="paypal-summary-amount">$0.99</strong> securely.</p>
-                  <input type="email" id="chk-paypal-email" class="checkout-input-field" placeholder="PayPal Email Address" value="shabbir.mia@gmail.com" />
+                  <p>Simulated sandbox checkout for <strong id="paypal-summary-amount">$0.99</strong>. No real charge occurs.</p>
+                  <input type="email" id="chk-paypal-email" class="checkout-input-field" placeholder="you@example.com" autocomplete="off" />
                 </div>
               </div>
 
               <!-- GPay mock info -->
               <div class="payment-form-box hidden" id="pay-form-gpay">
                 <div class="mock-provider-info">
-                  <p>Pay quickly and securely using your active Google Account credentials and linked cards.</p>
-                  <div class="gpay-mock-account-line">Account: <strong>shabbir.mia@gmail.com</strong></div>
+                  <p>Simulated express checkout preview. No real account or card is charged.</p>
+                  <div class="gpay-mock-account-line">Account: <strong>demo-player@example.com</strong></div>
                 </div>
               </div>
 
               <div class="checkout-terms-note">
-                **Cosmetic Only**: Bought coins can only be spent on decorative bird skins and themes. No gameplay advantages. Non-refundable.
+                **Simulated Store / Cosmetic Only**: Bought coins are virtual and only unlock decorative courier skins. No real money is charged.
               </div>
 
-              <button id="pay-now-btn" class="btn btn-primary btn-full margin-top">PROCEED TO PAY</button>
+              <button id="pay-now-btn" class="btn btn-primary btn-full margin-top">SIMULATE PURCHASE</button>
             </div>
           </div>
         </div>
@@ -460,7 +455,7 @@
           © 2026 <strong>Md Shabbir Mia</strong> · All Rights Reserved
         </p>
         <p class="footer-links">
-          <a href="mailto:contact@flappybirdpro.com" class="footer-link">Contact</a>
+          <a href="#" class="footer-link">Contact</a>
           <span class="footer-sep">·</span>
           <a href="#" class="footer-link">Privacy Policy</a>
           <span class="footer-sep">·</span>

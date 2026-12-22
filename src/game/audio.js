@@ -1,5 +1,10 @@
 import { storage } from './storage.js';
 
+/**
+ * Original procedural Web Audio synthesizer for Skyquill Dash.
+ * Generates wind boosts, pentatonic crystal chimes, impact percussion,
+ * and an original looping synth soundtrack with zero third-party samples.
+ */
 class AudioEngine {
   constructor() {
     this.ctx = null;
@@ -26,7 +31,7 @@ class AudioEngine {
     }
   }
 
-  playTone(startFreq, endFreq, duration, type = 'square', volume = 0.1) {
+  playTone(startFreq, endFreq, duration, type = 'triangle', volume = 0.09) {
     if (!storage.data.soundEnabled) return;
     this.resume();
     if (!this.ctx) return;
@@ -40,30 +45,61 @@ class AudioEngine {
       osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
     }
     gain.gain.setValueAtTime(volume, now);
-    gain.gain.exponentialRampToValueAtTime(0.008, now + duration);
+    gain.gain.exponentialRampToValueAtTime(0.004, now + duration);
     osc.connect(gain);
     gain.connect(this.ctx.destination);
     osc.start(now);
     osc.stop(now + duration);
   }
 
+  // Breezy wind-whoosh + warm harmonic pluck for boosting
   playJump() {
-    const jitter = 0.94 + Math.random() * 0.12;
-    this.playTone(195 * jitter, 560 * jitter, 0.11, 'triangle', 0.14);
+    if (!storage.data.soundEnabled) return;
+    this.resume();
+    if (!this.ctx) return;
+
+    const now = this.ctx.currentTime;
+    const jitter = 0.95 + Math.random() * 0.1;
+
+    // Soft filtered air puff
+    const length = Math.floor(this.ctx.sampleRate * 0.09);
+    const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    }
+    const noise = this.ctx.createBufferSource();
+    noise.buffer = buffer;
+    const band = this.ctx.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.setValueAtTime(900 * jitter, now);
+    band.frequency.exponentialRampToValueAtTime(1950 * jitter, now + 0.085);
+    band.Q.value = 1.6;
+    const nGain = this.ctx.createGain();
+    nGain.gain.setValueAtTime(0.06, now);
+    nGain.gain.exponentialRampToValueAtTime(0.003, now + 0.09);
+    noise.connect(band);
+    band.connect(nGain);
+    nGain.connect(this.ctx.destination);
+    noise.start(now);
+
+    // Subtle rising sine pluck
+    this.playTone(280 * jitter, 495 * jitter, 0.095, 'sine', 0.085);
   }
 
+  // Ascending pentatonic crystal chime
   playScore() {
     if (!storage.data.soundEnabled) return;
     this.resume();
     if (!this.ctx) return;
 
-    const note = (freq, startTime, dur) => {
+    const chime = (freq, startTime, dur, vol) => {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = 'square';
+      osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, startTime);
-      gain.gain.setValueAtTime(0.075, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.008, startTime + dur);
+      gain.gain.setValueAtTime(vol, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.003, startTime + dur);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
       osc.start(startTime);
@@ -71,17 +107,19 @@ class AudioEngine {
     };
 
     const now = this.ctx.currentTime;
-    const jitter = 0.97 + Math.random() * 0.06;
-    note(523.25 * jitter, now, 0.08);
-    note(659.25 * jitter, now + 0.08, 0.15);
+    const scale = 0.98 + Math.random() * 0.04;
+    chime(659.25 * scale, now, 0.14, 0.08);
+    chime(830.61 * scale, now + 0.055, 0.18, 0.065);
+    chime(987.77 * scale, now + 0.11, 0.24, 0.05);
   }
 
+  // Crisp metallic thud on pylon collision
   playHit() {
     if (!storage.data.soundEnabled) return;
     this.resume();
     if (!this.ctx) return;
 
-    const length = Math.floor(this.ctx.sampleRate * 0.16);
+    const length = Math.floor(this.ctx.sampleRate * 0.14);
     const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < length; i++) {
@@ -94,28 +132,31 @@ class AudioEngine {
 
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(860, now);
-    filter.frequency.exponentialRampToValueAtTime(75, now + 0.16);
+    filter.frequency.setValueAtTime(620, now);
+    filter.frequency.exponentialRampToValueAtTime(90, now + 0.14);
 
     const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(0.2, now);
-    gain.gain.exponentialRampToValueAtTime(0.008, now + 0.16);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.005, now + 0.14);
 
     source.connect(filter);
     filter.connect(gain);
     gain.connect(this.ctx.destination);
     source.start(now);
-    source.stop(now + 0.16);
+    source.stop(now + 0.14);
+
+    this.playTone(170, 58, 0.16, 'triangle', 0.13);
   }
 
   playDie() {
-    this.playTone(300, 60, 0.42, 'sawtooth', 0.12);
+    this.playTone(260, 72, 0.38, 'triangle', 0.1);
   }
 
   playClick() {
-    this.playTone(440, 440, 0.045, 'sine', 0.07);
+    this.playTone(580, 740, 0.04, 'sine', 0.055);
   }
 
+  // Original upbeat pentatonic arpeggio loop
   startMusic() {
     if (this.isPlayingMusic) return;
     this.isPlayingMusic = true;
@@ -124,44 +165,44 @@ class AudioEngine {
     const tick = () => {
       if (!this.isPlayingMusic) return;
       if (!storage.data.musicEnabled) {
-        this.musicTimer = setTimeout(tick, 460);
+        this.musicTimer = setTimeout(tick, 340);
         return;
       }
 
       this.resume();
       if (this.ctx) {
         const now = this.ctx.currentTime;
-        const bassLine = [110, 110, 130, 110, 87.3, 87.3, 110, 87.3, 130.8, 130.8, 164.8, 130.8, 98, 98, 116.5, 98];
-        const freq = bassLine[this.musicBeat % bassLine.length];
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.055, now);
-        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.38);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.38);
-
-        if (this.musicBeat % 4 === 2 || this.musicBeat % 8 === 7) {
-          const lead = [440, 523.25, 392, 440];
-          const lFreq = lead[Math.floor(this.musicBeat / 4) % lead.length];
-          const lOsc = this.ctx.createOscillator();
-          const lGain = this.ctx.createGain();
-          lOsc.type = 'sine';
-          lOsc.frequency.setValueAtTime(lFreq, now);
-          lGain.gain.setValueAtTime(0.02, now);
-          lGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          lOsc.connect(lGain);
-          lGain.connect(this.ctx.destination);
-          lOsc.start(now);
-          lOsc.stop(now + 0.22);
+        const bass = [146.83, 146.83, 196.0, 164.81, 130.81, 130.81, 174.61, 146.83];
+        const bFreq = bass[Math.floor(this.musicBeat / 2) % bass.length];
+        if (this.musicBeat % 2 === 0) {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(bFreq, now);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.003, now + 0.5);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
         }
+
+        const arp = [293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 329.63, 493.88];
+        const aFreq = arp[this.musicBeat % arp.length];
+        const aOsc = this.ctx.createOscillator();
+        const aGain = this.ctx.createGain();
+        aOsc.type = 'triangle';
+        aOsc.frequency.setValueAtTime(aFreq, now);
+        aGain.gain.setValueAtTime(0.022, now);
+        aGain.gain.exponentialRampToValueAtTime(0.002, now + 0.24);
+        aOsc.connect(aGain);
+        aGain.connect(this.ctx.destination);
+        aOsc.start(now);
+        aOsc.stop(now + 0.24);
       }
 
       this.musicBeat += 1;
-      this.musicTimer = setTimeout(tick, 460);
+      this.musicTimer = setTimeout(tick, 340);
     };
 
     tick();

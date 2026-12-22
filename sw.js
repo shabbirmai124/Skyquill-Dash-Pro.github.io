@@ -1,7 +1,7 @@
-// Flappy Bird PRO — Service Worker
+// Skyquill Dash — Service Worker
 // © 2026 Md Shabbir Mia · All Rights Reserved
 
-const CACHE_NAME = 'flappy-bird-pro-v4';
+const CACHE_NAME = 'skyquill-dash-v1';
 
 const PRECACHE_ASSETS = [
   './',

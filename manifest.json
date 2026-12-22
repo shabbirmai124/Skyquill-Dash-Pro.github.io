@@ -1,12 +1,12 @@
 {
-  "name": "Flappy Bird PRO",
-  "short_name": "FlappyPRO",
-  "description": "Professional Flappy Bird game with skins, achievements, leaderboards & daily rewards. By Md Shabbir Mia.",
+  "name": "Skyquill Dash",
+  "short_name": "Skyquill",
+  "description": "Pilot a swift sky-courier through floating pylons in Skyquill Dash! Unlock original skins, achievements, combos & daily rewards. By Md Shabbir Mia.",
   "start_url": "./",
   "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#06020c",
-  "theme_color": "#1a0f30",
+  "theme_color": "#0f2027",
   "categories": ["games", "entertainment"],
   "lang": "en",
   "icons": [

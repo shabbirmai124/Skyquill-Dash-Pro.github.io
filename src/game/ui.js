@@ -464,7 +464,7 @@ export class UIManager {
 
     const skinsTitle = document.createElement('h3');
     skinsTitle.className = 'shop-section-title';
-    skinsTitle.textContent = 'BIRD SKINS';
+    skinsTitle.textContent = 'COURIER SKINS';
     shopList.appendChild(skinsTitle);
 
     GAME_CONFIG.SKINS.forEach((skin) => {
@@ -483,7 +483,7 @@ export class UIManager {
         actionBtn = `<button class="btn btn-shop buy-btn ${canAfford ? '' : 'disabled'}" data-id="${skin.id}" data-cost="${skin.cost}">Cost: ${skin.cost}</button>`;
       }
 
-      const isNew = skin.id === 'shadow' || skin.id === 'electric';
+      const isNew = skin.id === 'obsidian' || skin.id === 'volt';
       card.innerHTML = `
         <canvas id="canvas-preview-${skin.id}" width="52" height="52" class="skin-preview"></canvas>
         <div class="shop-details">
@@ -605,9 +605,9 @@ export class UIManager {
 
   _handleShareScore() {
     const scoreVal = parseInt(this.goScore.textContent, 10) || 0;
-    const msg = `I scored ${scoreVal} points in Flappy Bird PRO! Can you beat me?`;
+    const msg = `I scored ${scoreVal} points in Skyquill Dash! Can you beat me?`;
     if (navigator.share) {
-      navigator.share({ title: 'Flappy Bird PRO', text: msg, url: window.location.href }).catch(() => {});
+      navigator.share({ title: 'Skyquill Dash', text: msg, url: window.location.href }).catch(() => {});
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
         .writeText(msg)

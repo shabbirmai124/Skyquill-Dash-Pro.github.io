@@ -1,6 +1,6 @@
 import { GAME_CONFIG } from './config.js';
 
-const STORAGE_KEY = 'flappy_bird_pro_save_data';
+const STORAGE_KEY = 'skyquill_dash_save_data';
 
 function createDefaultData() {
   return {
@@ -9,8 +9,8 @@ function createDefaultData() {
     totalCoinsCollected: 0,
     totalGamesPlayed: 0,
     maxComboReached: 0,
-    unlockedSkins: ['yellow'],
-    selectedSkin: 'yellow',
+    unlockedSkins: ['azure'],
+    selectedSkin: 'azure',
     selectedTheme: 'day',
     selectedDifficulty: 'normal',
     soundEnabled: true,
@@ -32,7 +32,7 @@ export const storage = {
         this.data = { ...createDefaultData(), ...parsed };
         if (!Array.isArray(this.data.leaderboard)) this.data.leaderboard = [];
         if (!Array.isArray(this.data.unlockedSkins) || this.data.unlockedSkins.length === 0) {
-          this.data.unlockedSkins = ['yellow'];
+          this.data.unlockedSkins = ['azure'];
         }
         if (!Array.isArray(this.data.completedAchievements)) {
           this.data.completedAchievements = [];
@@ -85,7 +85,7 @@ export const storage = {
     if (!Array.isArray(this.data.leaderboard)) this.data.leaderboard = [];
     this.data.leaderboard.push({
       score,
-      skin: skin || 'yellow',
+      skin: skin || 'azure',
       date: new Date().toLocaleDateString(),
     });
     this.data.leaderboard.sort((a, b) => b.score - a.score);
