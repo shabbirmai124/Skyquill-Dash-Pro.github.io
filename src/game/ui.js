@@ -42,6 +42,11 @@ export class UIManager {
     this.currentPaymentMethod = 'card';
     this._resetArmTimer = null;
     this._adInterval = null;
+    this._adActive = false;
+    this._isProcessingPayment = false;
+    this._paymentTimers = [];
+    this._scoreAnimFrame = null;
+    this._lastFinalScore = 0;
     this._heroTime = 0;
 
     this.bindEvents();
@@ -256,11 +261,11 @@ export class UIManager {
     const h = this.heroCanvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    const bob = Math.sin(this._heroTime * 3.8) * 4;
+    const bob = Math.sin(this._heroTime * 3.8) * 3.5;
     drawProfessionalBird(ctx, {
       x: w / 2 - 2,
       y: h / 2 + bob,
-      scale: 1.55,
+      scale: 1.42,
       rotation: Math.cos(this._heroTime * 3.8) * 0.06,
       velocity: Math.cos(this._heroTime * 3.8) * 28,
       wingPhase: this._heroTime * 11,
@@ -281,9 +286,11 @@ export class UIManager {
 
     const timeLeft = storage.getDailyRewardTimeLeft();
     if (timeLeft === 0) {
+      this.dailyBtn.disabled = false;
       this.dailyBtn.classList.remove('disabled');
       this.dailyBtn.textContent = `Claim Daily Reward (+${GAME_CONFIG.DAILY_REWARD_AMOUNT} coins)`;
     } else {
+      this.dailyBtn.disabled = true;
       this.dailyBtn.classList.add('disabled');
       const hrs = Math.floor(timeLeft / 3600000);
       const mins = Math.floor((timeLeft % 3600000) / 60000);
@@ -327,6 +334,8 @@ export class UIManager {
   }
 
   showScreen(screenName) {
+    this._cancelAdOverlay();
+    this._cancelPaymentTimers();
     this.menuScreen.classList.add('hidden');
     this.readyScreen.classList.add('hidden');
     this.pauseScreen.classList.add('hidden');
@@ -337,6 +346,9 @@ export class UIManager {
     this.achievementsModal.classList.add('hidden');
     this.settingsModal.classList.add('hidden');
     this.leaderboardModal.classList.add('hidden');
+    this.checkoutModal.classList.add('hidden');
+    this.paymentOverlay.classList.add('hidden');
+    this.adOverlay.classList.add('hidden');
 
     if (screenName === 'menu') {
       this.menuScreen.classList.remove('hidden');
@@ -390,7 +402,8 @@ export class UIManager {
 
   showGameOver(score, coinsEarned) {
     this.continueScreen.classList.add('hidden');
-    this._animateNumber(this.goScore, 0, score, 650);
+    this._lastFinalScore = Math.round(score);
+    this._animateNumber(this.goScore, 0, this._lastFinalScore, 650);
     this.goBest.textContent = String(storage.data.highScore);
     this.goCoins.textContent = `+${coinsEarned}`;
 
@@ -402,13 +415,21 @@ export class UIManager {
   }
 
   _animateNumber(el, start, end, durationMs) {
+    if (this._scoreAnimFrame) {
+      cancelAnimationFrame(this._scoreAnimFrame);
+      this._scoreAnimFrame = null;
+    }
     const startTime = performance.now();
     const step = (now) => {
       const progress = Math.min((now - startTime) / durationMs, 1);
       el.textContent = String(Math.round(start + (end - start) * progress));
-      if (progress < 1) requestAnimationFrame(step);
+      if (progress < 1) {
+        this._scoreAnimFrame = requestAnimationFrame(step);
+      } else {
+        this._scoreAnimFrame = null;
+      }
     };
-    requestAnimationFrame(step);
+    this._scoreAnimFrame = requestAnimationFrame(step);
   }
 
   openLeaderboard() {
@@ -416,16 +437,30 @@ export class UIManager {
     list.innerHTML = '';
     const entries = storage.data.leaderboard || [];
     if (entries.length === 0) {
-      list.innerHTML = '<p class="empty-message">No scores yet. Start playing!</p>';
+      const empty = document.createElement('p');
+      empty.className = 'empty-message';
+      empty.textContent = 'No scores yet. Start playing!';
+      list.appendChild(empty);
     } else {
       entries.forEach((entry, idx) => {
         const row = document.createElement('div');
         row.className = `lb-row ${idx === 0 ? 'lb-top' : ''}`;
-        row.innerHTML = `
-          <span class="lb-rank">#${idx + 1}</span>
-          <span class="lb-score">${entry.score}</span>
-          <span class="lb-date">${entry.date}</span>
-        `;
+
+        const rank = document.createElement('span');
+        rank.className = 'lb-rank';
+        rank.textContent = `#${idx + 1}`;
+
+        const scoreEl = document.createElement('span');
+        scoreEl.className = 'lb-score';
+        scoreEl.textContent = String(entry.score ?? 0);
+
+        const dateEl = document.createElement('span');
+        dateEl.className = 'lb-date';
+        dateEl.textContent = String(entry.date ?? '');
+
+        row.appendChild(rank);
+        row.appendChild(scoreEl);
+        row.appendChild(dateEl);
         list.appendChild(row);
       });
     }
@@ -604,7 +639,7 @@ export class UIManager {
   }
 
   _handleShareScore() {
-    const scoreVal = parseInt(this.goScore.textContent, 10) || 0;
+    const scoreVal = this._lastFinalScore || parseInt(this.goScore.textContent, 10) || 0;
     const msg = `I scored ${scoreVal} points in Skyquill Dash! Can you beat me?`;
     if (navigator.share) {
       navigator.share({ title: 'Skyquill Dash', text: msg, url: window.location.href }).catch(() => {});
@@ -618,7 +653,16 @@ export class UIManager {
     }
   }
 
+  _cancelAdOverlay() {
+    this._adActive = false;
+    if (this._adInterval) {
+      clearInterval(this._adInterval);
+      this._adInterval = null;
+    }
+  }
+
   _handleWatchAdForCoins() {
+    if (this._adActive) return;
     this._simulateWatchAd(() => {
       storage.addCoins(50);
       this.updateStats();
@@ -628,6 +672,8 @@ export class UIManager {
   }
 
   _simulateWatchAd(onDone) {
+    if (this._adActive) return;
+    this._adActive = true;
     this.showToast('Ad playing... please wait', 'info');
     if (this.adOverlay) {
       this.adOverlay.classList.remove('hidden');
@@ -646,13 +692,16 @@ export class UIManager {
         remaining -= 1;
         if (countdownEl) countdownEl.textContent = String(Math.max(0, remaining));
         if (remaining <= 0) {
-          clearInterval(this._adInterval);
+          this._cancelAdOverlay();
           this.adOverlay.classList.add('hidden');
           onDone();
         }
       }, 1000);
     } else {
-      setTimeout(onDone, 1500);
+      setTimeout(() => {
+        this._adActive = false;
+        onDone();
+      }, 1500);
     }
   }
 
@@ -680,8 +729,16 @@ export class UIManager {
     this.currentPaymentMethod = method;
   }
 
+  _cancelPaymentTimers() {
+    this._isProcessingPayment = false;
+    this._paymentTimers.forEach((id) => clearTimeout(id));
+    this._paymentTimers = [];
+  }
+
   processPayment() {
-    if (!this.selectedBundle) return;
+    if (!this.selectedBundle || this._isProcessingPayment) return;
+    this._isProcessingPayment = true;
+    const bundle = this.selectedBundle;
     const overlay = this.paymentOverlay;
     const spinner = document.getElementById('payment-spinner');
     const successEl = document.getElementById('payment-success-icon');
@@ -694,30 +751,39 @@ export class UIManager {
     titleEl.textContent = 'Processing Secure Payment';
     subEl.textContent = 'Connecting to banking servers...';
 
-    setTimeout(() => {
-      subEl.textContent = 'Verifying account funds...';
-    }, 700);
-
-    setTimeout(() => {
-      subEl.textContent = 'Finalizing coin bundle order...';
-    }, 1350);
-
-    setTimeout(() => {
-      spinner.classList.add('hidden');
-      successEl.classList.remove('hidden');
-      titleEl.textContent = 'Payment Successful!';
-      subEl.textContent = `Credited +${this.selectedBundle.coins} Coins!`;
-      audio.playScore();
-      storage.addCoins(parseInt(this.selectedBundle.coins, 10));
-      this.updateStats();
-      this.showToast(`Successfully purchased ${this.selectedBundle.name}!`, 'success');
-
+    this._paymentTimers.push(
       setTimeout(() => {
-        overlay.classList.add('hidden');
-        this.checkoutModal.classList.add('hidden');
-        this.openShop();
-      }, 1400);
-    }, 2000);
+        subEl.textContent = 'Verifying account funds...';
+      }, 700)
+    );
+
+    this._paymentTimers.push(
+      setTimeout(() => {
+        subEl.textContent = 'Finalizing coin bundle order...';
+      }, 1350)
+    );
+
+    this._paymentTimers.push(
+      setTimeout(() => {
+        spinner.classList.add('hidden');
+        successEl.classList.remove('hidden');
+        titleEl.textContent = 'Payment Successful!';
+        subEl.textContent = `Credited +${bundle.coins} Coins!`;
+        audio.playScore();
+        storage.addCoins(parseInt(bundle.coins, 10));
+        this.updateStats();
+        this.showToast(`Successfully purchased ${bundle.name}!`, 'success');
+
+        this._paymentTimers.push(
+          setTimeout(() => {
+            this._isProcessingPayment = false;
+            overlay.classList.add('hidden');
+            this.checkoutModal.classList.add('hidden');
+            this.openShop();
+          }, 1400)
+        );
+      }, 2000)
+    );
   }
 
   showToast(message, type = 'info') {

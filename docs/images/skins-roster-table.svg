@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect width="960" height="440" rx="18" fill="#090d16"/>
+  <text x="480" y="44" text-anchor="middle" fill="#f8fafc" font-family="Outfit,Segoe UI,sans-serif" font-size="25" font-weight="800">Complete Courier Skins Roster (8 Bespoke Gliders)</text>
+  <text x="480" y="70" text-anchor="middle" fill="#94a3b8" font-family="Outfit,Segoe UI,sans-serif" font-size="14">Unlock with Star-Crystal Tokens collected during flights, combos, daily bonuses, and achievements</text>
+
+  <!-- Row 1 -->
+  <g transform="translate(40, 100)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="22" fill="#14b8a6"/><path d="M24,52 L10,58 L26,56 Z" fill="#fb7185"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Azure Swift</text>
+    <text x="76" y="61" fill="#5eead4" font-size="11" font-weight="700">STARTER · FREE</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">Nimble courier with coral</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">cloth scarf &amp; brass goggles.</text>
+    <text x="16" y="132" fill="#64748b" font-size="10" font-weight="700">EFFECT: Clean Feather Trail</text>
+  </g>
+  <g transform="translate(265, 100)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="22" fill="#f43f5e"/><path d="M24,52 L10,58 L26,56 Z" fill="#fde047"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Crimson Kite</text>
+    <text x="76" y="61" fill="#fde047" font-size="11" font-weight="700">50 COINS</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">Built for fierce high-altitude</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">runs with sharp brow line.</text>
+    <text x="16" y="132" fill="#fda4af" font-size="10" font-weight="700">TRAIT: Fierce Brow Expression</text>
+  </g>
+  <g transform="translate(490, 100)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="22" fill="#3b82f6"/><path d="M24,52 L10,58 L26,56 Z" fill="#38bdf8"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Storm Gull</text>
+    <text x="76" y="61" fill="#fde047" font-size="11" font-weight="700">100 COINS</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">Cobalt ocean-wind flyer that</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">slices effortlessly through gusts.</text>
+    <text x="16" y="132" fill="#7dd3fc" font-size="10" font-weight="700">PALETTE: Cobalt &amp; Cyan</text>
+  </g>
+  <g transform="translate(715, 100)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="22" fill="#fb923c"/><path d="M24,52 L10,58 L26,56 Z" fill="#a78bfa"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Sunset Finch</text>
+    <text x="76" y="61" fill="#fde047" font-size="11" font-weight="700">180 COINS</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">Warm amber plumage crafted</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">for twilight &amp; autumn skies.</text>
+    <text x="16" y="132" fill="#fdba74" font-size="10" font-weight="700">PALETTE: Amber &amp; Violet</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(40, 268)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="22" fill="#334155"/><rect x="44" y="41" width="14" height="8" rx="4" fill="#38bdf8"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Night Falcon</text>
+    <text x="76" y="61" fill="#38bdf8" font-size="11" font-weight="700">250 COINS · NEW</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">Stealth glider equipped with</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">glowing cyan cyber-visor optics.</text>
+    <text x="16" y="132" fill="#38bdf8" font-size="10" font-weight="700">EFFECT: Shadow Mist Trail</text>
+  </g>
+  <g transform="translate(265, 268)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="#a3e635" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="22" fill="#a3e635"/><path d="M56,30 L48,40 L54,42 L44,54" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Tempest Bolt</text>
+    <text x="76" y="61" fill="#a3e635" font-size="11" font-weight="700">350 COINS · NEW</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">High-voltage storm runner</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">crackling with static energy.</text>
+    <text x="16" y="132" fill="#22d3ee" font-size="10" font-weight="700">EFFECT: Electric Lightning Arcs</text>
+  </g>
+  <g transform="translate(490, 268)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="22" fill="#f59e0b"/><polygon points="28,28 32,16 42,24 52,16 56,28" fill="#fde047" stroke="#451a03" stroke-width="1.2"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Solar Monarch</text>
+    <text x="76" y="61" fill="#fde047" font-size="11" font-weight="700">400 COINS</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">Royal gilded emblem of the</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">sky-lanes with jeweled crown.</text>
+    <text x="16" y="132" fill="#fbbf24" font-size="10" font-weight="700">EFFECT: Jeweled Gold Crown</text>
+  </g>
+  <g transform="translate(715, 268)" font-family="Outfit,Segoe UI,sans-serif">
+    <defs>
+      <linearGradient id="prismGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f472b6"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#a3e635"/>
+      </linearGradient>
+    </defs>
+    <rect width="205" height="145" rx="12" fill="#0f172a" stroke="url(#prismGrad)" stroke-width="2"/>
+    <circle cx="42" cy="48" r="22" fill="url(#prismGrad)"/>
+    <text x="76" y="43" fill="#f8fafc" font-size="15" font-weight="800">Aurora Prism</text>
+    <text x="76" y="61" fill="#f472b6" font-size="11" font-weight="700">600 COINS · MYTHIC</text>
+    <text x="16" y="96" fill="#94a3b8" font-size="11.5">Color-shifting northern-lights</text>
+    <text x="16" y="112" fill="#94a3b8" font-size="11.5">glider with iridescent sheen.</text>
+    <text x="16" y="132" fill="#e879f9" font-size="10" font-weight="700">EFFECT: Rainbow Prism Trail</text>
+  </g>
+</svg>

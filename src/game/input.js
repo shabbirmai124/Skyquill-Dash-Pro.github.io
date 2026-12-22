@@ -50,7 +50,7 @@ export class InputManager {
     if (this._isTextInputTarget(e.target)) return;
 
     const isJumpKey =
-      e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Tab';
+      e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW';
     const isPauseKey = e.code === 'Escape' || e.code === 'KeyP';
 
     if (isJumpKey) {

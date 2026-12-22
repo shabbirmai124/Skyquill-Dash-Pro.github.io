@@ -37,6 +37,8 @@ export class Game {
     this._runFinalized = false;
     this.continueTimer = 0;
     this.continueInterval = null;
+    this._dieSoundTimer = null;
+    this._gameOverDelayTimer = null;
 
     this.lastFrameTime = performance.now();
     this.accumulator = 0;
@@ -99,7 +101,7 @@ export class Game {
   }
 
   startReady() {
-    this._cancelContinueTimer();
+    this._cancelPendingTimers();
     this.state = GameState.READY;
     this.score = 0;
     this.coinsEarned = 0;
@@ -150,7 +152,7 @@ export class Game {
   }
 
   quitToMenu() {
-    this._cancelContinueTimer();
+    this._cancelPendingTimers();
     this.state = GameState.MENU;
     this.hitstopTimer = 0;
     this.accumulator = 0;
@@ -224,7 +226,8 @@ export class Game {
     const skin = getSkinById(storage.data.selectedSkin);
     particles.spawnFeathers(this.bird.x, this.bird.y, skin.color, skin.accent);
 
-    setTimeout(() => audio.playDie(), 140);
+    this._cancelCollisionTimers();
+    this._dieSoundTimer = setTimeout(() => audio.playDie(), 140);
 
     if (this.score > storage.data.highScore) {
       storage.data.highScore = this.score;
@@ -234,7 +237,7 @@ export class Game {
     storage.updateMaxCombo(this.maxComboThisRun);
     storage.save();
 
-    setTimeout(() => {
+    this._gameOverDelayTimer = setTimeout(() => {
       if (this.state === GameState.GAMEOVER) {
         if (this.continuesUsed < GAME_CONFIG.MAX_CONTINUES && this.score >= 3) {
           this._startContinueCountdown();
@@ -277,6 +280,17 @@ export class Game {
     this._cancelContinueTimer();
   }
 
+  _cancelCollisionTimers() {
+    if (this._dieSoundTimer) {
+      clearTimeout(this._dieSoundTimer);
+      this._dieSoundTimer = null;
+    }
+    if (this._gameOverDelayTimer) {
+      clearTimeout(this._gameOverDelayTimer);
+      this._gameOverDelayTimer = null;
+    }
+  }
+
   _cancelContinueTimer() {
     if (this.continueInterval) {
       clearInterval(this.continueInterval);
@@ -284,8 +298,14 @@ export class Game {
     }
   }
 
-  doRevive() {
+  _cancelPendingTimers() {
+    this._cancelCollisionTimers();
     this._cancelContinueTimer();
+  }
+
+  doRevive() {
+    if (this.state !== GameState.CONTINUE) return;
+    this._cancelPendingTimers();
     this.continuesUsed += 1;
     this.bird.isDead = false;
     this.bird.y = GAME_CONFIG.CANVAS_HEIGHT / 2 - 50;
@@ -295,11 +315,15 @@ export class Game {
     this.pipeSpawner.clearNearX(this.bird.x, GAME_CONFIG.REVIVE_CLEARANCE_PX);
 
     this.state = GameState.PLAYING;
+    this.hitstopTimer = 0;
     this.accumulator = 0;
+    this.lastFrameTime = performance.now();
+    this.input.clearInputs();
     audio.startMusic();
     this.ui.showScreen('playing');
     this.ui.showToast('Revived! Keep flying!', 'success');
     storage.addCoins(20);
+    this.coinsEarned += 20;
     this.ui.setHUDCoins(storage.data.coins);
   }
 

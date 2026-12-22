@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#172033"/>
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="46" text-anchor="middle" fill="#f8fafc" font-family="Outfit,Segoe UI,sans-serif" font-size="25" font-weight="800">Fixed-Timestep Physics &amp; Ballistic Jump Arc</text>
+  <text x="480" y="72" text-anchor="middle" fill="#94a3b8" font-family="Outfit,Segoe UI,sans-serif" font-size="14">Deterministic 60 Hz Semi-Implicit Euler integration with quadratic air drag and squash-stretch spring</text>
+
+  <!-- Graph Grid -->
+  <g transform="translate(85, 110)">
+    <rect x="0" y="0" width="540" height="275" rx="10" fill="#0f172a" stroke="#334155"/>
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="0" y1="55" x2="540" y2="55"/>
+      <line x1="0" y1="110" x2="540" y2="110"/>
+      <line x1="0" y1="165" x2="540" y2="165"/>
+      <line x1="0" y1="220" x2="540" y2="220"/>
+      <line x1="108" y1="0" x2="108" y2="275"/>
+      <line x1="216" y1="0" x2="216" y2="275"/>
+      <line x1="324" y1="0" x2="324" y2="275"/>
+      <line x1="432" y1="0" x2="432" y2="275"/>
+    </g>
+
+    <!-- Baseline -->
+    <line x1="0" y1="190" x2="540" y2="190" stroke="#475569" stroke-dasharray="6,4" stroke-width="1.5"/>
+    <text x="8" y="183" fill="#64748b" font-family="monospace" font-size="10">y₀ (flap origin)</text>
+
+    <!-- Ballistic Curve -->
+    <path d="M 35,190 Q 175,52 290,52 T 505,250" fill="none" stroke="url(#arcGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Apex Marker -->
+    <line x1="230" y1="52" x2="230" y2="190" stroke="#2dd4bf" stroke-dasharray="4,4" stroke-width="1.5"/>
+    <circle cx="230" cy="52" r="6" fill="#2dd4bf" stroke="#0f172a" stroke-width="2"/>
+    <text x="230" y="36" text-anchor="middle" fill="#5eead4" font-family="Outfit,sans-serif" font-size="12" font-weight="700">Apex: h ≈ 59.2 px at t ≈ 0.36 s</text>
+
+    <!-- Start Point -->
+    <circle cx="35" cy="190" r="7" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+    <text x="35" y="216" fill="#38bdf8" font-family="monospace" font-size="11">v₀ = -330 px/s</text>
+    <text x="35" y="232" fill="#94a3b8" font-family="monospace" font-size="10">pitch → -25°</text>
+
+    <!-- Fall Point -->
+    <circle cx="445" cy="212" r="6" fill="#f43f5e" stroke="#0f172a" stroke-width="2"/>
+    <text x="378" y="242" fill="#fb7185" font-family="monospace" font-size="11">v_max = +540 px/s</text>
+    <text x="385" y="258" fill="#94a3b8" font-family="monospace" font-size="10">nose-down → +83°</text>
+
+    <!-- Axis Labels -->
+    <text x="270" y="302" text-anchor="middle" fill="#cbd5e1" font-family="Outfit,sans-serif" font-size="12" font-weight="700">Simulation Time (fixed Δt = 1/60 s, max frame clamp = 0.05 s)</text>
+    <text x="-135" y="-26" transform="rotate(-90)" text-anchor="middle" fill="#cbd5e1" font-family="Outfit,sans-serif" font-size="12" font-weight="700">Altitude (px)</text>
+  </g>
+
+  <!-- Right Spec Panel -->
+  <g transform="translate(658, 110)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect x="0" y="0" width="225" height="275" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="18" y="30" fill="#38bdf8" font-size="13" font-weight="800">CORE CONSTANTS</text>
+
+    <text x="18" y="60" fill="#94a3b8" font-size="11">Gravity (g)</text>
+    <text x="206" y="60" text-anchor="end" fill="#f8fafc" font-family="monospace" font-size="12" font-weight="700">920 px/s²</text>
+    <line x1="18" y1="70" x2="207" y2="70" stroke="#1e293b"/>
+
+    <text x="18" y="94" fill="#94a3b8" font-size="11">Flap Impulse (v₀)</text>
+    <text x="206" y="94" text-anchor="end" fill="#5eead4" font-family="monospace" font-size="12" font-weight="700">-330 px/s</text>
+    <line x1="18" y1="104" x2="207" y2="104" stroke="#1e293b"/>
+
+    <text x="18" y="128" fill="#94a3b8" font-size="11">Terminal Fall</text>
+    <text x="206" y="128" text-anchor="end" fill="#fb7185" font-family="monospace" font-size="12" font-weight="700">540 px/s</text>
+    <line x1="18" y1="138" x2="207" y2="138" stroke="#1e293b"/>
+
+    <text x="18" y="162" fill="#94a3b8" font-size="11">Quadratic Air Drag</text>
+    <text x="206" y="162" text-anchor="end" fill="#f8fafc" font-family="monospace" font-size="12" font-weight="700">0.00035</text>
+    <line x1="18" y1="172" x2="207" y2="172" stroke="#1e293b"/>
+
+    <text x="18" y="196" fill="#94a3b8" font-size="11">Squash Spring (k / c)</text>
+    <text x="206" y="196" text-anchor="end" fill="#facc15" font-family="monospace" font-size="12" font-weight="700">240 / 18</text>
+    <line x1="18" y1="206" x2="207" y2="206" stroke="#1e293b"/>
+
+    <text x="18" y="230" fill="#94a3b8" font-size="11">Hitstop Impact Freeze</text>
+    <text x="206" y="230" text-anchor="end" fill="#f8fafc" font-family="monospace" font-size="12" font-weight="700">55 ms</text>
+    <line x1="18" y1="240" x2="207" y2="240" stroke="#1e293b"/>
+
+    <text x="18" y="262" fill="#94a3b8" font-size="11">Revive Invulnerability</text>
+    <text x="206" y="262" text-anchor="end" fill="#4ade80" font-family="monospace" font-size="12" font-weight="700">1.50 s</text>
+  </g>
+
+  <text x="480" y="438" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="11">Verified by 8 automated Node.js unit tests in src/game/physics.test.js — run with: npm test</text>
+</svg>

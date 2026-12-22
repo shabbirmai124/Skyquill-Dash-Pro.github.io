@@ -63,37 +63,37 @@ class ParticleSystem {
   }
 
   spawnFeathers(x, y, primaryColor, accentColor = '#ffffff') {
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 22; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 90 + Math.random() * 210;
+      const speed = 90 + Math.random() * 220;
       const vx = Math.cos(angle) * speed;
       const vy = Math.sin(angle) * speed - 65;
-      const size = 3.5 + Math.random() * 4;
-      const life = 0.55 + Math.random() * 0.45;
+      const size = 3.5 + Math.random() * 4.2;
+      const life = 0.58 + Math.random() * 0.48;
       const color = i % 3 === 0 ? accentColor : primaryColor;
       this._spawn(x, y, vx, vy, size, color, life, 'feather');
     }
   }
 
   spawnJumpDust(x, y) {
-    for (let i = 0; i < 6; i++) {
-      const vx = -65 - Math.random() * 85;
+    for (let i = 0; i < 7; i++) {
+      const vx = -60 - Math.random() * 90;
       const vy = (Math.random() - 0.3) * 65;
-      const size = 3 + Math.random() * 3.5;
-      const life = 0.24 + Math.random() * 0.16;
-      this._spawn(x, y, vx, vy, size, 'rgba(255, 255, 255, 0.7)', life, 'dust');
+      const size = 3.5 + Math.random() * 4.2;
+      const life = 0.25 + Math.random() * 0.16;
+      this._spawn(x, y, vx, vy, size, 'rgba(255, 255, 255, 0.78)', life, 'dust');
     }
   }
 
   spawnStars(x, y) {
-    for (let i = 0; i < 10; i++) {
-      const angle = (i / 10) * Math.PI * 2 + Math.random() * 0.3;
-      const speed = 60 + Math.random() * 140;
+    for (let i = 0; i < 12; i++) {
+      const angle = (i / 12) * Math.PI * 2 + Math.random() * 0.3;
+      const speed = 60 + Math.random() * 145;
       const vx = Math.cos(angle) * speed;
       const vy = Math.sin(angle) * speed - 20;
-      const size = 3 + Math.random() * 3.5;
-      const life = 0.35 + Math.random() * 0.22;
-      this._spawn(x, y, vx, vy, size, i % 2 === 0 ? '#ffd700' : '#fff9c4', life, 'star');
+      const size = 3.2 + Math.random() * 3.5;
+      const life = 0.38 + Math.random() * 0.24;
+      this._spawn(x, y, vx, vy, size, i % 2 === 0 ? '#38bdf8' : '#fef08a', life, 'star');
     }
   }
 
@@ -102,21 +102,21 @@ class ParticleSystem {
     const color = colors[Math.floor(Math.random() * colors.length)];
     const vx = -55 - Math.random() * 45;
     const vy = (Math.random() - 0.5) * 28;
-    this._spawn(x, y, vx, vy, 3.5 + Math.random() * 2.5, color, 0.26 + Math.random() * 0.12, 'dust');
+    this._spawn(x, y, vx, vy, 3.8 + Math.random() * 2.5, color, 0.28 + Math.random() * 0.14, 'dust');
   }
 
   spawnShadowTrail(x, y) {
     const vx = -75 - Math.random() * 35;
     const vy = (Math.random() - 0.5) * 20;
-    const color = Math.random() > 0.35 ? 'rgba(16, 32, 39, 0.65)' : 'rgba(0, 242, 254, 0.45)';
-    this._spawn(x, y, vx, vy, 5 + Math.random() * 4, color, 0.24 + Math.random() * 0.12, 'dust');
+    const color = Math.random() > 0.35 ? 'rgba(15, 23, 42, 0.65)' : 'rgba(56, 189, 248, 0.5)';
+    this._spawn(x, y, vx, vy, 5 + Math.random() * 4, color, 0.25 + Math.random() * 0.12, 'dust');
   }
 
   spawnElectricSpark(x, y) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = 50 + Math.random() * 90;
-    const color = Math.random() > 0.5 ? '#80d8ff' : '#fff59d';
-    this._spawn(x, y, Math.cos(angle) * speed - 40, Math.sin(angle) * speed, 2.5 + Math.random() * 2, color, 0.16 + Math.random() * 0.1, 'spark');
+    const speed = 50 + Math.random() * 95;
+    const color = Math.random() > 0.5 ? '#7dd3fc' : '#fef08a';
+    this._spawn(x, y, Math.cos(angle) * speed - 40, Math.sin(angle) * speed, 2.5 + Math.random() * 2.2, color, 0.16 + Math.random() * 0.1, 'spark');
   }
 
   update(dt) {
@@ -135,15 +135,16 @@ class ParticleSystem {
       p.rotation += p.rotSpeed * dt;
 
       if (p.type === 'feather') {
-        p.vy += 260 * dt;
-        const damp = Math.pow(0.28, dt);
-        p.vx *= damp;
-        p.vy *= Math.pow(0.45, dt);
+        p.vy += 240 * dt;
+        p.vx *= Math.pow(0.24, dt);
+        p.vy *= Math.pow(0.42, dt);
+        // Gentle leaf-like side flutter as feathers descend
+        p.x += Math.sin(p.life * 9 + i) * 18 * dt;
       } else if (p.type === 'dust') {
         const damp = Math.pow(0.06, dt);
         p.vx *= damp;
         p.vy *= damp;
-        p.size += 5 * dt;
+        p.size += 5.5 * dt;
       } else if (p.type === 'star') {
         p.vy += 140 * dt;
         p.vx *= Math.pow(0.18, dt);
@@ -179,32 +180,46 @@ class ParticleSystem {
       ctx.globalAlpha = alpha;
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rotation);
-      ctx.fillStyle = p.color;
 
       if (p.type === 'feather') {
+        // Tapered realistic quill plume with central rachis spine
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.ellipse(0, 0, p.size * 1.55, p.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.moveTo(-p.size * 1.6, 0);
+        ctx.quadraticCurveTo(-p.size * 0.2, -p.size * 0.72, p.size * 1.45, 0);
+        ctx.quadraticCurveTo(-p.size * 0.2, p.size * 0.72, -p.size * 1.6, 0);
+        ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = 'rgba(255,255,255,0.52)';
+        ctx.lineWidth = 0.85;
         ctx.beginPath();
-        ctx.moveTo(-p.size * 1.2, 0);
+        ctx.moveTo(-p.size * 1.75, 0);
         ctx.lineTo(p.size * 1.2, 0);
         ctx.stroke();
       } else if (p.type === 'dust') {
+        // Soft radial air-puff billow
+        const puff = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size);
+        puff.addColorStop(0, p.color);
+        puff.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = puff;
         ctx.beginPath();
         ctx.arc(0, 0, p.size, 0, Math.PI * 2);
         ctx.fill();
       } else if (p.type === 'star') {
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 7;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
         for (let k = 0; k < 4; k++) {
-          ctx.lineTo(0, -p.size * 1.3);
-          ctx.lineTo(p.size * 0.35, -p.size * 0.35);
+          ctx.lineTo(0, -p.size * 1.35);
+          ctx.lineTo(p.size * 0.34, -p.size * 0.34);
           ctx.rotate(Math.PI / 2);
         }
         ctx.closePath();
         ctx.fill();
       } else if (p.type === 'spark') {
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 6;
         ctx.strokeStyle = p.color;
         ctx.lineWidth = 1.6;
         ctx.beginPath();

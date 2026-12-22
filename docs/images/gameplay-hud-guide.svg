@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f2027"/>
+    </linearGradient>
+    <linearGradient id="pylon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="30%" stop-color="#64748b"/>
+      <stop offset="65%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="50%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#sky)"/>
+  <text x="480" y="48" text-anchor="middle" fill="#f8fafc" font-family="Outfit,Segoe UI,sans-serif" font-size="26" font-weight="800">Skyquill Dash Pro — Gameplay HUD &amp; Hitbox Anatomy</text>
+  <text x="480" y="74" text-anchor="middle" fill="#94a3b8" font-family="Outfit,Segoe UI,sans-serif" font-size="14">Circle-vs-AABB collision forgiveness, glowing sky-pylons, star-crystal pickup radius, and live HUD elements</text>
+
+  <!-- Simulated Viewport -->
+  <rect x="260" y="100" width="440" height="390" rx="14" fill="#0b1f3a" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.45"/>
+  <!-- Top HUD -->
+  <rect x="280" y="116" width="110" height="36" rx="8" fill="#120c20" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="296" y="139" fill="#94a3b8" font-family="Outfit,sans-serif" font-size="10" font-weight="700">SCORE</text>
+  <text x="358" y="140" fill="#ffffff" font-family="monospace" font-size="18" font-weight="800">24</text>
+
+  <rect x="430" y="116" width="100" height="36" rx="8" fill="#ff5722" fill-opacity="0.3" stroke="#fb923c"/>
+  <text x="480" y="134" text-anchor="middle" fill="#fff" font-family="monospace" font-size="14" font-weight="800">3x</text>
+  <text x="480" y="146" text-anchor="middle" fill="#fed7aa" font-family="Outfit,sans-serif" font-size="8" font-weight="700">COMBO</text>
+
+  <rect x="570" y="116" width="110" height="36" rx="8" fill="#120c20" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="586" y="139" fill="#94a3b8" font-family="Outfit,sans-serif" font-size="10" font-weight="700">COINS</text>
+  <text x="640" y="140" fill="#facc15" font-family="monospace" font-size="16" font-weight="800">185</text>
+
+  <!-- Top Sky Pylon -->
+  <rect x="505" y="100" width="66" height="122" fill="url(#pylon)" stroke="#020617" stroke-width="2"/>
+  <rect x="533" y="104" width="10" height="94" fill="url(#core)" opacity="0.9"/>
+  <rect x="500" y="200" width="76" height="22" rx="4" fill="#0f766e" stroke="#020617" stroke-width="2"/>
+  <rect x="512" y="208" width="52" height="6" fill="#5eead4"/>
+
+  <!-- Bottom Sky Pylon -->
+  <rect x="505" y="346" width="66" height="106" fill="url(#pylon)" stroke="#020617" stroke-width="2"/>
+  <rect x="533" y="370" width="10" height="78" fill="url(#core)" opacity="0.9"/>
+  <rect x="500" y="346" width="76" height="22" rx="4" fill="#0f766e" stroke="#020617" stroke-width="2"/>
+  <rect x="512" y="354" width="52" height="6" fill="#5eead4"/>
+
+  <!-- Safe Flight Gap Indicator -->
+  <line x1="590" y1="222" x2="590" y2="346" stroke="#4ade80" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="582" y1="222" x2="598" y2="222" stroke="#4ade80" stroke-width="2"/>
+  <line x1="582" y1="346" x2="598" y2="346" stroke="#4ade80" stroke-width="2"/>
+
+  <!-- Star Crystal Token -->
+  <circle cx="538" cy="284" r="24" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-dasharray="3,3"/>
+  <polygon points="538,268 551,284 538,300 525,284" fill="url(#gem)" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- Courier Bird & Forgiving Hitbox -->
+  <circle cx="378" cy="292" r="22" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <circle cx="378" cy="292" r="18" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80" stroke-width="1.8"/>
+  <ellipse cx="378" cy="292" rx="19" ry="13" fill="#14b8a6" stroke="#0b2f35" stroke-width="2"/>
+  <polygon points="396,290 409,293 396,297" fill="#f59e0b"/>
+  <path d="M362,294 L344,298 L349,302 L342,306 L364,300 Z" fill="#fb7185"/>
+  <circle cx="385" cy="288" r="5" fill="#fff" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="386.5" cy="288" r="2.2" fill="#0f172a"/>
+
+  <!-- Ground Deck -->
+  <rect x="260" y="452" width="440" height="38" rx="0" fill="#1e293b"/>
+  <rect x="260" y="452" width="440" height="9" fill="#0d9488"/>
+
+  <!-- Callout Labels Left -->
+  <g font-family="Outfit,Segoe UI,sans-serif">
+    <line x1="278" y1="134" x2="210" y2="134" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="278" cy="134" r="3.5" fill="#38bdf8"/>
+    <text x="200" y="130" text-anchor="end" fill="#e2e8f0" font-size="13" font-weight="700">Live Score &amp; HUD</text>
+    <text x="200" y="147" text-anchor="end" fill="#94a3b8" font-size="11">Score, Combo &amp; Token counters</text>
+
+    <line x1="358" y1="292" x2="210" y2="275" stroke="#4ade80" stroke-width="1.5"/>
+    <circle cx="358" cy="292" r="3.5" fill="#4ade80"/>
+    <text x="200" y="270" text-anchor="end" fill="#4ade80" font-size="13" font-weight="700">Forgiving Hitbox</text>
+    <text x="200" y="287" text-anchor="end" fill="#94a3b8" font-size="11">Visual r = 16 px, Inset = 2.5 px</text>
+    <text x="200" y="302" text-anchor="end" fill="#94a3b8" font-size="11">Effective collision r = 13.5 px</text>
+
+    <line x1="350" y1="305" x2="210" y2="365" stroke="#fb7185" stroke-width="1.5"/>
+    <circle cx="350" cy="305" r="3.5" fill="#fb7185"/>
+    <text x="200" y="362" text-anchor="end" fill="#fda4af" font-size="13" font-weight="700">Flowing Scarf &amp; Plumes</text>
+    <text x="200" y="379" text-anchor="end" fill="#94a3b8" font-size="11">Velocity-reactive cloth flutter</text>
+
+    <line x1="310" y1="456" x2="210" y2="456" stroke="#2dd4bf" stroke-width="1.5"/>
+    <circle cx="310" cy="456" r="3.5" fill="#2dd4bf"/>
+    <text x="200" y="452" text-anchor="end" fill="#5eead4" font-size="13" font-weight="700">Sky-Deck Boundary</text>
+    <text x="200" y="469" text-anchor="end" fill="#94a3b8" font-size="11">80 px beveled ground strip</text>
+  </g>
+
+  <!-- Callout Labels Right -->
+  <g font-family="Outfit,Segoe UI,sans-serif">
+    <line x1="576" y1="210" x2="735" y2="195" stroke="#5eead4" stroke-width="1.5"/>
+    <circle cx="576" cy="210" r="3.5" fill="#5eead4"/>
+    <text x="745" y="190" fill="#5eead4" font-size="13" font-weight="700">Beveled Sky-Pylon Cap</text>
+    <text x="745" y="207" fill="#94a3b8" font-size="11">4 px overhang, exact AABB check</text>
+    <text x="745" y="222" fill="#94a3b8" font-size="11">Ambient occlusion &amp; beacon bar</text>
+
+    <line x1="592" y1="284" x2="735" y2="284" stroke="#facc15" stroke-width="1.5"/>
+    <circle cx="592" cy="284" r="3.5" fill="#facc15"/>
+    <text x="745" y="280" fill="#fde047" font-size="13" font-weight="700">Star-Crystal Token</text>
+    <text x="745" y="297" fill="#94a3b8" font-size="11">55% spawn chance inside gap</text>
+    <text x="745" y="312" fill="#94a3b8" font-size="11">Synced bobbing pickup hitbox</text>
+
+    <line x1="592" y1="336" x2="735" y2="380" stroke="#4ade80" stroke-width="1.5"/>
+    <circle cx="592" cy="336" r="3.5" fill="#4ade80"/>
+    <text x="745" y="376" fill="#86efac" font-size="13" font-weight="700">Dynamic Gap Sizing</text>
+    <text x="745" y="393" fill="#94a3b8" font-size="11">Easy: 186 px · Normal: 150 px</text>
+    <text x="745" y="408" fill="#94a3b8" font-size="11">Hard: 124 px (kinematic bound)</text>
+  </g>
+</svg>

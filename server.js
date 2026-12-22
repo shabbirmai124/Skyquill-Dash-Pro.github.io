@@ -20,7 +20,10 @@ app.use(
 
 app.use('/Assets', express.static(path.join(__dirname, 'assets')));
 
-app.get('*', (_req, res) => {
+app.get('*', (req, res) => {
+  if (path.extname(req.path)) {
+    return res.status(404).send('Not Found');
+  }
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 

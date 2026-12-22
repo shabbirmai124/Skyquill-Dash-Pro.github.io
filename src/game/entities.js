@@ -129,6 +129,10 @@ export class Pipe {
     };
   }
 
+  getCoinWorldY() {
+    return this.coin.y + Math.sin(this.coin.pulse) * 4.5;
+  }
+
   reset(x, topHeight, gap) {
     this.x = x;
     this.gap = gap;
@@ -157,8 +161,9 @@ export class Pipe {
   }
 
   /**
-   * Draws an original architectural Sky-Pylon column with a recessed glowing
-   * energy channel, riveted collar cap, and horizontal stabilizer ribs.
+   * Draws a realistic beveled architectural Sky-Pylon column with directional
+   * metallic shading, recessed glowing energy channel, diagonal bracing,
+   * ambient occlusion under the lip cap, and riveted beacon housing.
    */
   _drawPylonSection(ctx, x, y, w, h, isTop, themeObj) {
     if (h <= 0) return;
@@ -173,66 +178,128 @@ export class Pipe {
     const capY = isTop ? y + shaftH : y;
 
     const bodyGrad = ctx.createLinearGradient(x, 0, x + w, 0);
-    bodyGrad.addColorStop(0, themeObj.pipeLip);
-    bodyGrad.addColorStop(0.28, themeObj.pipeHighlight || themeObj.pipe);
-    bodyGrad.addColorStop(0.6, themeObj.pipe);
+    bodyGrad.addColorStop(0, outline);
+    bodyGrad.addColorStop(0.12, themeObj.pipeLip);
+    bodyGrad.addColorStop(0.32, themeObj.pipeHighlight || themeObj.pipe);
+    bodyGrad.addColorStop(0.62, themeObj.pipe);
+    bodyGrad.addColorStop(0.92, themeObj.pipeLip);
     bodyGrad.addColorStop(1, outline);
 
     ctx.save();
     ctx.strokeStyle = outline;
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 1.8;
 
     if (shaftH > 0) {
       ctx.fillStyle = bodyGrad;
       ctx.fillRect(x, shaftY, w, shaftH);
-      ctx.strokeRect(x, shaftY, w, shaftH);
 
-      // Recessed luminous core strip down the center
-      const coreW = 8;
-      const coreX = x + (w - coreW) / 2;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
-      ctx.fillRect(coreX - 2, shaftY + 4, coreW + 4, Math.max(0, shaftH - 8));
-      ctx.fillStyle = coreColor;
-      ctx.globalAlpha = 0.85;
-      ctx.fillRect(coreX, shaftY + 6, coreW, Math.max(0, shaftH - 12));
-      ctx.globalAlpha = 1;
+      // Sunlit left bevel highlight & deep right shadow strip
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.fillRect(x + 4, shaftY, 5, shaftH);
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.28)';
+      ctx.fillRect(x + w - 9, shaftY, 6, shaftH);
 
-      // Architectural cross-braces
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.lineWidth = 1.6;
-      for (let ry = shaftY + 28; ry < shaftY + shaftH - 12; ry += 32) {
+      // Subtle horizontal masonry/alloy seam bands & diagonal cross-trusses
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 1.3;
+      for (let ry = shaftY + 28; ry < shaftY + shaftH - 12; ry += 34) {
         ctx.beginPath();
-        ctx.moveTo(x + 6, ry);
-        ctx.lineTo(x + w - 6, ry);
+        ctx.moveTo(x + 4, ry);
+        ctx.lineTo(x + w - 4, ry);
         ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.32)';
+        ctx.beginPath();
+        ctx.moveTo(x + 6, ry + 1.5);
+        ctx.lineTo(x + w - 6, ry + 1.5);
+        ctx.stroke();
+
+        // Corner panel bolts
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+        ctx.beginPath();
+        ctx.arc(x + 9, ry - 4, 1.2, 0, Math.PI * 2);
+        ctx.arc(x + w - 9, ry - 4, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
       }
+
+      // Recessed armored energy trench & luminous core
+      const coreW = 9;
+      const coreX = x + (w - coreW) / 2;
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.65)';
+      ctx.fillRect(coreX - 3, shaftY + 3, coreW + 6, Math.max(0, shaftH - 6));
+
+      ctx.shadowColor = coreColor;
+      ctx.shadowBlur = 10;
+      const coreGrad = ctx.createLinearGradient(coreX, 0, coreX + coreW, 0);
+      coreGrad.addColorStop(0, coreColor);
+      coreGrad.addColorStop(0.5, '#ffffff');
+      coreGrad.addColorStop(1, coreColor);
+      ctx.fillStyle = coreGrad;
+      ctx.globalAlpha = 0.88;
+      ctx.fillRect(coreX, shaftY + 5, coreW, Math.max(0, shaftH - 10));
+      ctx.globalAlpha = 1;
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+
+      // Ambient occlusion shadow cast onto the shaft directly adjacent to collar cap
+      const aoY = isTop ? capY - 12 : capY + lipH;
+      const aoGrad = ctx.createLinearGradient(0, aoY, 0, aoY + 12);
+      if (isTop) {
+        aoGrad.addColorStop(0, 'rgba(2, 6, 23, 0)');
+        aoGrad.addColorStop(1, 'rgba(2, 6, 23, 0.45)');
+      } else {
+        aoGrad.addColorStop(0, 'rgba(2, 6, 23, 0.45)');
+        aoGrad.addColorStop(1, 'rgba(2, 6, 23, 0)');
+      }
+      ctx.fillStyle = aoGrad;
+      ctx.fillRect(x, aoY, w, 12);
+
+      // Outer structural border
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.9;
+      ctx.strokeRect(x, shaftY, w, shaftH);
     }
 
-    // Beveled collar cap facing the gap
+    // Beveled armored collar cap facing the flight gap
     const capX = x - overhang;
     const capW = w + overhang * 2;
     const capGrad = ctx.createLinearGradient(capX, capY, capX + capW, capY + lipH);
     capGrad.addColorStop(0, themeObj.pipeHighlight || themeObj.pipe);
-    capGrad.addColorStop(0.55, themeObj.pipeLip);
+    capGrad.addColorStop(0.45, themeObj.pipeLip);
     capGrad.addColorStop(1, outline);
 
     ctx.fillStyle = capGrad;
     ctx.strokeStyle = outline;
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.0;
     ctx.beginPath();
     ctx.roundRect(capX, capY, capW, lipH, 5);
     ctx.fill();
     ctx.stroke();
 
-    // Glowing beacon bar on the collar face
-    ctx.fillStyle = coreColor;
-    ctx.fillRect(capX + 12, capY + lipH / 2 - 2.5, capW - 24, 5);
-
-    // Subtle corner rivets
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    // Top specular rim along cap edge
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
-    ctx.arc(capX + 7, capY + lipH / 2, 1.8, 0, Math.PI * 2);
-    ctx.arc(capX + capW - 7, capY + lipH / 2, 1.8, 0, Math.PI * 2);
+    ctx.moveTo(capX + 5, capY + 2.2);
+    ctx.lineTo(capX + capW - 5, capY + 2.2);
+    ctx.stroke();
+
+    // Glowing recessed beacon strip
+    ctx.shadowColor = coreColor;
+    ctx.shadowBlur = 9;
+    ctx.fillStyle = coreColor;
+    ctx.fillRect(capX + 13, capY + lipH / 2 - 2.6, capW - 26, 5.2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.fillRect(capX + 16, capY + lipH / 2 - 1.0, capW - 32, 2.0);
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+
+    // Corner machined rivets
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.75)';
+    ctx.beginPath();
+    ctx.arc(capX + 7, capY + lipH / 2, 1.9, 0, Math.PI * 2);
+    ctx.arc(capX + capW - 7, capY + lipH / 2, 1.9, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -247,28 +314,36 @@ export class Pipe {
     this._drawPylonSection(ctx, this.x, 0, this.width, this.topHeight, true, themeObj);
     this._drawPylonSection(ctx, this.x, bottomY, this.width, this.bottomHeight, false, themeObj);
 
-    // Radiant rotating diamond star-crystal token inside the gap
+    // Radiant rotating faceted star-crystal token inside the gap
     if (this.coin.active && !this.coin.collected) {
       ctx.save();
       const cx = this.x + this.width / 2;
-      const cy = this.coin.y + Math.sin(this.coin.pulse) * 4.5;
-      const spinScale = Math.max(0.35, Math.abs(Math.cos(this.coin.pulse * 0.85)));
-      const r = GAME_CONFIG.COIN_RADIUS + 1.5;
+      const cy = this.getCoinWorldY();
+      const spinScale = Math.max(0.32, Math.abs(Math.cos(this.coin.pulse * 0.85)));
+      const r = GAME_CONFIG.COIN_RADIUS + 2.2;
+
+      // Soft pulsing ambient halo
+      const haloGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, r * 2.1);
+      haloGrad.addColorStop(0, 'rgba(254, 249, 195, 0.55)');
+      haloGrad.addColorStop(0.45, 'rgba(56, 189, 248, 0.28)');
+      haloGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = haloGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 2.1, 0, Math.PI * 2);
+      ctx.fill();
 
       ctx.translate(cx, cy);
       ctx.scale(spinScale, 1);
 
-      ctx.shadowColor = '#38bdf8';
-      ctx.shadowBlur = 10;
-
       const crystalGrad = ctx.createLinearGradient(-r, -r, r, r);
       crystalGrad.addColorStop(0, '#fef9c3');
-      crystalGrad.addColorStop(0.5, '#38bdf8');
-      crystalGrad.addColorStop(1, '#0284c7');
+      crystalGrad.addColorStop(0.38, '#7dd3fc');
+      crystalGrad.addColorStop(0.75, '#0284c7');
+      crystalGrad.addColorStop(1, '#1e3a8a');
 
       ctx.fillStyle = crystalGrad;
       ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(0, -r);
       ctx.lineTo(r * 0.78, 0);
@@ -278,13 +353,21 @@ export class Pipe {
       ctx.fill();
       ctx.stroke();
 
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      // Inner crystal facet highlights
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
       ctx.beginPath();
-      ctx.moveTo(0, -r * 0.55);
-      ctx.lineTo(r * 0.34, 0);
-      ctx.lineTo(0, r * 0.25);
-      ctx.lineTo(-r * 0.34, 0);
+      ctx.moveTo(0, -r * 0.72);
+      ctx.lineTo(r * 0.42, 0);
+      ctx.lineTo(0, r * 0.14);
+      ctx.lineTo(-r * 0.42, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.52)';
+      ctx.beginPath();
+      ctx.moveTo(0, r * 0.14);
+      ctx.lineTo(r * 0.42, 0);
+      ctx.lineTo(0, r * 0.75);
       ctx.closePath();
       ctx.fill();
 
@@ -376,9 +459,10 @@ export class PipeSpawner {
 
       if (p.coin.active && !p.coin.collected) {
         const coinX = p.x + p.width / 2;
-        if (checkCoinPickup(bird, coinX, p.coin.y, GAME_CONFIG.COIN_RADIUS)) {
+        const coinY = p.getCoinWorldY();
+        if (checkCoinPickup(bird, coinX, coinY, GAME_CONFIG.COIN_RADIUS)) {
           p.coin.collected = true;
-          onCollectCoin(coinX, p.coin.y);
+          onCollectCoin(coinX, coinY);
         }
       }
 

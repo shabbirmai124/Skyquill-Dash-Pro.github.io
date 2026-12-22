@@ -11,17 +11,41 @@ class AudioEngine {
     this.musicTimer = null;
     this.musicBeat = 0;
     this.isPlayingMusic = false;
+    this._jumpNoiseBuffer = null;
+    this._hitNoiseBuffer = null;
   }
 
   init() {
     if (!this.ctx) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) this.ctx = new AudioCtx();
+        if (AudioCtx) {
+          this.ctx = new AudioCtx();
+          this._buildNoiseBuffers();
+        }
       } catch (err) {
         console.warn('Web Audio API not supported', err);
       }
     }
+  }
+
+  _buildNoiseBuffers() {
+    if (!this.ctx) return;
+    const jLen = Math.floor(this.ctx.sampleRate * 0.09);
+    const jBuf = this.ctx.createBuffer(1, jLen, this.ctx.sampleRate);
+    const jData = jBuf.getChannelData(0);
+    for (let i = 0; i < jLen; i++) {
+      jData[i] = (Math.random() * 2 - 1) * (1 - i / jLen);
+    }
+    this._jumpNoiseBuffer = jBuf;
+
+    const hLen = Math.floor(this.ctx.sampleRate * 0.14);
+    const hBuf = this.ctx.createBuffer(1, hLen, this.ctx.sampleRate);
+    const hData = hBuf.getChannelData(0);
+    for (let i = 0; i < hLen; i++) {
+      hData[i] = Math.random() * 2 - 1;
+    }
+    this._hitNoiseBuffer = hBuf;
   }
 
   resume() {
@@ -61,27 +85,23 @@ class AudioEngine {
     const now = this.ctx.currentTime;
     const jitter = 0.95 + Math.random() * 0.1;
 
-    // Soft filtered air puff
-    const length = Math.floor(this.ctx.sampleRate * 0.09);
-    const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    if (!this._jumpNoiseBuffer) this._buildNoiseBuffers();
+    if (this._jumpNoiseBuffer) {
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = this._jumpNoiseBuffer;
+      const band = this.ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.setValueAtTime(900 * jitter, now);
+      band.frequency.exponentialRampToValueAtTime(1950 * jitter, now + 0.085);
+      band.Q.value = 1.6;
+      const nGain = this.ctx.createGain();
+      nGain.gain.setValueAtTime(0.06, now);
+      nGain.gain.exponentialRampToValueAtTime(0.003, now + 0.09);
+      noise.connect(band);
+      band.connect(nGain);
+      nGain.connect(this.ctx.destination);
+      noise.start(now);
     }
-    const noise = this.ctx.createBufferSource();
-    noise.buffer = buffer;
-    const band = this.ctx.createBiquadFilter();
-    band.type = 'bandpass';
-    band.frequency.setValueAtTime(900 * jitter, now);
-    band.frequency.exponentialRampToValueAtTime(1950 * jitter, now + 0.085);
-    band.Q.value = 1.6;
-    const nGain = this.ctx.createGain();
-    nGain.gain.setValueAtTime(0.06, now);
-    nGain.gain.exponentialRampToValueAtTime(0.003, now + 0.09);
-    noise.connect(band);
-    band.connect(nGain);
-    nGain.connect(this.ctx.destination);
-    noise.start(now);
 
     // Subtle rising sine pluck
     this.playTone(280 * jitter, 495 * jitter, 0.095, 'sine', 0.085);
@@ -119,31 +139,27 @@ class AudioEngine {
     this.resume();
     if (!this.ctx) return;
 
-    const length = Math.floor(this.ctx.sampleRate * 0.14);
-    const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) {
-      data[i] = Math.random() * 2 - 1;
+    if (!this._hitNoiseBuffer) this._buildNoiseBuffers();
+    if (this._hitNoiseBuffer) {
+      const now = this.ctx.currentTime;
+      const source = this.ctx.createBufferSource();
+      source.buffer = this._hitNoiseBuffer;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(620, now);
+      filter.frequency.exponentialRampToValueAtTime(90, now + 0.14);
+
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.005, now + 0.14);
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      source.start(now);
+      source.stop(now + 0.14);
     }
-
-    const now = this.ctx.currentTime;
-    const source = this.ctx.createBufferSource();
-    source.buffer = buffer;
-
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(620, now);
-    filter.frequency.exponentialRampToValueAtTime(90, now + 0.14);
-
-    const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(0.18, now);
-    gain.gain.exponentialRampToValueAtTime(0.005, now + 0.14);
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.ctx.destination);
-    source.start(now);
-    source.stop(now + 0.14);
 
     this.playTone(170, 58, 0.16, 'triangle', 0.13);
   }

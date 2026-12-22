@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450">
+  <rect width="960" height="450" rx="18" fill="#090d16"/>
+  <text x="480" y="46" text-anchor="middle" fill="#f8fafc" font-family="Outfit,Segoe UI,sans-serif" font-size="25" font-weight="800">Progression Loops &amp; Modular ES6 Architecture</text>
+  <text x="480" y="72" text-anchor="middle" fill="#94a3b8" font-family="Outfit,Segoe UI,sans-serif" font-size="14">Medals, Combo Multipliers, 10 Achievements, Daily Bonuses, and Zero-Build ES Module Design</text>
+
+  <!-- Left: Medals & Combos -->
+  <g transform="translate(42, 102)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="420" height="150" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="20" y="30" fill="#fbbf24" font-size="13" font-weight="800">MEDAL TIERS</text>
+    <circle cx="76" cy="84" r="30" fill="#cd7f32" stroke="#fed7aa" stroke-width="2"/>
+    <text x="76" y="89" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">3rd</text>
+    <text x="76" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Bronze (15+)</text>
+
+    <circle cx="210" cy="84" r="30" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/>
+    <text x="210" y="89" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">2nd</text>
+    <text x="210" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Silver (35+)</text>
+
+    <circle cx="344" cy="84" r="30" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+    <text x="344" y="89" text-anchor="middle" fill="#1a0900" font-size="14" font-weight="900">1st</text>
+    <text x="344" y="130" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700">Gold (75+)</text>
+  </g>
+
+  <g transform="translate(42, 268)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="420" height="146" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="20" y="30" fill="#fb7185" font-size="13" font-weight="800">COMBO LADDER (2.1s Window)</text>
+    <rect x="20" y="48" width="84" height="72" rx="8" fill="#1e293b"/>
+    <text x="62" y="76" text-anchor="middle" fill="#cbd5e1" font-size="16" font-weight="900">1x</text>
+    <text x="62" y="96" text-anchor="middle" fill="#94a3b8" font-size="10">+0 bonus</text>
+
+    <rect x="118" y="48" width="84" height="72" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="160" y="76" text-anchor="middle" fill="#38bdf8" font-size="16" font-weight="900">1.5x</text>
+    <text x="160" y="96" text-anchor="middle" fill="#bae6fd" font-size="10">+1 coin</text>
+
+    <rect x="216" y="48" width="84" height="72" rx="8" fill="#431407" stroke="#fb923c"/>
+    <text x="258" y="76" text-anchor="middle" fill="#fb923c" font-size="16" font-weight="900">2x</text>
+    <text x="258" y="96" text-anchor="middle" fill="#fed7aa" font-size="10">+2 coins</text>
+
+    <rect x="314" y="48" width="84" height="72" rx="8" fill="#500724" stroke="#f43f5e"/>
+    <text x="356" y="76" text-anchor="middle" fill="#f43f5e" font-size="16" font-weight="900">3x</text>
+    <text x="356" y="96" text-anchor="middle" fill="#fecdd3" font-size="10">+3 coins</text>
+  </g>
+
+  <!-- Right: Modular Architecture -->
+  <g transform="translate(492, 102)" font-family="Outfit,Segoe UI,sans-serif">
+    <rect width="426" height="312" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="20" y="30" fill="#2dd4bf" font-size="13" font-weight="800">MODULE ARCHITECTURE (src/game/)</text>
+
+    <rect x="148" y="48" width="130" height="36" rx="8" fill="#0f766e" stroke="#5eead4"/>
+    <text x="213" y="71" text-anchor="middle" fill="#fff" font-family="monospace" font-size="12" font-weight="700">main.js</text>
+
+    <g font-family="monospace" font-size="10.5">
+      <rect x="22" y="108" width="120" height="34" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="82" y="129" text-anchor="middle" fill="#bae6fd">physics.js</text>
+
+      <rect x="153" y="108" width="120" height="34" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="213" y="129" text-anchor="middle" fill="#bae6fd">entities.js</text>
+
+      <rect x="284" y="108" width="120" height="34" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="344" y="129" text-anchor="middle" fill="#bae6fd">birdRenderer.js</text>
+
+      <rect x="22" y="160" width="120" height="34" rx="7" fill="#1e293b" stroke="#a78bfa"/>
+      <text x="82" y="181" text-anchor="middle" fill="#ddd6fe">background.js</text>
+
+      <rect x="153" y="160" width="120" height="34" rx="7" fill="#1e293b" stroke="#a78bfa"/>
+      <text x="213" y="181" text-anchor="middle" fill="#ddd6fe">particles.js</text>
+
+      <rect x="284" y="160" width="120" height="34" rx="7" fill="#1e293b" stroke="#a78bfa"/>
+      <text x="344" y="181" text-anchor="middle" fill="#ddd6fe">audio.js</text>
+
+      <rect x="22" y="212" width="120" height="34" rx="7" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="82" y="233" text-anchor="middle" fill="#fde68a">storage.js</text>
+
+      <rect x="153" y="212" width="120" height="34" rx="7" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="213" y="233" text-anchor="middle" fill="#fde68a">ui.js</text>
+
+      <rect x="284" y="212" width="120" height="34" rx="7" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="344" y="233" text-anchor="middle" fill="#fde68a">input.js</text>
+    </g>
+
+    <rect x="22" y="264" width="186" height="32" rx="7" fill="#14532d" stroke="#4ade80"/>
+    <text x="115" y="284" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="11">config.js (single source)</text>
+
+    <rect x="218" y="264" width="186" height="32" rx="7" fill="#172554" stroke="#60a5fa"/>
+    <text x="311" y="284" text-anchor="middle" fill="#bfdbfe" font-family="monospace" font-size="11">server.js (Express :3000)</text>
+  </g>
+</svg>
