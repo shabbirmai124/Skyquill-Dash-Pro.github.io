@@ -713,7 +713,7 @@ export class UIManager {
     document.getElementById('checkout-item-price').textContent = bundle.price;
     const ppSummary = document.getElementById('paypal-summary-amount');
     if (ppSummary) ppSummary.textContent = bundle.price;
-    document.getElementById('pay-now-btn').textContent = `PAY NOW (${bundle.price})`;
+    document.getElementById('pay-now-btn').textContent = `SIMULATE PURCHASE (${bundle.price})`;
     this.switchPaymentTab('card');
     this.checkoutModal.classList.remove('hidden');
     this.shopModal.classList.add('hidden');

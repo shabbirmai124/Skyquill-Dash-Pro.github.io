@@ -186,8 +186,11 @@ export class Game {
 
     if (this.comboCount >= 2) {
       this.ui.showCombo(this.comboCount, combo.multiplier);
+      particles.spawnRing(this.bird.x, this.bird.y, '#fde047', 48, 0.38, 2.8);
+      particles.spawnPopup(this.bird.x + 12, this.bird.y - 26, `${this.comboCount}x COMBO!`, '#fde047', 1.15);
     } else {
       this.ui.hideCombo();
+      particles.spawnPopup(this.bird.x + 10, this.bird.y - 22, '+1', '#e0f2fe', 0.96);
     }
 
     storage.checkAchievements(this.score, this.maxComboThisRun, (ach) => {
@@ -201,6 +204,7 @@ export class Game {
     this.coinsEarned += 1;
     this.ui.setHUDCoins(storage.data.coins);
     particles.spawnStars(x, y);
+    particles.spawnPopup(x, y - 16, '+1 ★', '#7dd3fc', 1.05);
     audio.playScore();
 
     storage.checkAchievements(this.score, this.maxComboThisRun, (ach) => {
@@ -322,6 +326,8 @@ export class Game {
     audio.startMusic();
     this.ui.showScreen('playing');
     this.ui.showToast('Revived! Keep flying!', 'success');
+    particles.spawnRing(this.bird.x, this.bird.y, '#5eead4', 64, 0.45, 3.2);
+    particles.spawnPopup(this.bird.x, this.bird.y - 26, 'REVIVED!', '#5eead4', 1.2);
     storage.addCoins(20);
     this.coinsEarned += 20;
     this.ui.setHUDCoins(storage.data.coins);
@@ -390,19 +396,62 @@ export class Game {
   }
 
   draw() {
-    this.ctx.clearRect(0, 0, GAME_CONFIG.CANVAS_WIDTH, GAME_CONFIG.CANVAS_HEIGHT);
+    const w = GAME_CONFIG.CANVAS_WIDTH;
+    const h = GAME_CONFIG.CANVAS_HEIGHT;
+    const groundY = h - GAME_CONFIG.GROUND_HEIGHT;
+
+    this.ctx.clearRect(0, 0, w, h);
     const theme = GAME_CONFIG.THEMES[storage.data.selectedTheme] || GAME_CONFIG.THEMES.day;
 
     const didShake = particles.applyShake(this.ctx);
     this.background.draw(this.ctx, theme);
     this.pipeSpawner.draw(this.ctx, theme);
+
+    // Subtle diagonal combo speed lines when cruising on a streak
+    if (this.state === GameState.PLAYING && this.comboCount >= 2) {
+      this.ctx.save();
+      this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      this.ctx.lineWidth = 1.6;
+      const t = performance.now() * 0.65;
+      for (let i = 0; i < 6; i++) {
+        const lx = w - ((t + i * 97) % (w + 140));
+        const ly = 54 + ((i * 89) % (groundY - 90));
+        this.ctx.beginPath();
+        this.ctx.moveTo(lx, ly);
+        this.ctx.lineTo(lx + 72, ly);
+        this.ctx.stroke();
+      }
+      this.ctx.restore();
+    }
+
     if (this.state !== GameState.MENU) {
       this.bird.draw(this.ctx);
     }
     particles.draw(this.ctx);
     this.background.drawGround(this.ctx, theme);
+
+    // Perspective altitude-reactive contact shadow directly below courier on ground terrace
+    if (this.state !== GameState.MENU) {
+      const altitude = Math.max(0, groundY - (this.bird.y + this.bird.radius));
+      const altRatio = Math.max(0.18, 1 - altitude / groundY);
+      this.ctx.save();
+      this.ctx.fillStyle = `rgba(2, 6, 23, ${0.42 * altRatio})`;
+      this.ctx.beginPath();
+      this.ctx.ellipse(this.bird.x, groundY + 6, 24 * altRatio, 5.2 * altRatio, 0, 0, Math.PI * 2);
+      this.ctx.fill();
+      this.ctx.restore();
+    }
+
+    // Soft atmospheric vignette for cinematic depth & focus
+    const vig = this.ctx.createRadialGradient(w * 0.5, h * 0.44, w * 0.34, w * 0.5, h * 0.5, h * 0.72);
+    vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    vig.addColorStop(1, 'rgba(2, 6, 23, 0.28)');
+    this.ctx.fillStyle = vig;
+    this.ctx.fillRect(0, 0, w, h);
+
+    particles.drawPopups(this.ctx);
     particles.restoreShake(this.ctx, didShake);
-    particles.drawFlash(this.ctx, GAME_CONFIG.CANVAS_WIDTH, GAME_CONFIG.CANVAS_HEIGHT);
+    particles.drawFlash(this.ctx, w, h);
   }
 }
 

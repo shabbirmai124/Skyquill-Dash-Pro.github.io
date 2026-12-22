@@ -310,6 +310,19 @@ export class Pipe {
 
     const playableH = GAME_CONFIG.CANVAS_HEIGHT - GAME_CONFIG.GROUND_HEIGHT;
     const bottomY = playableH - this.bottomHeight;
+    const coreColor = themeObj.pipeCore || '#5eead4';
+
+    // Volumetric beacon light field glowing softly across the flight gate
+    ctx.save();
+    const beamGrad = ctx.createLinearGradient(0, this.topHeight, 0, bottomY);
+    beamGrad.addColorStop(0, coreColor);
+    beamGrad.addColorStop(0.22, 'rgba(255, 255, 255, 0)');
+    beamGrad.addColorStop(0.78, 'rgba(255, 255, 255, 0)');
+    beamGrad.addColorStop(1, coreColor);
+    ctx.globalAlpha = 0.14 + Math.sin(this.coin.pulse * 0.7) * 0.04;
+    ctx.fillStyle = beamGrad;
+    ctx.fillRect(this.x + 4, this.topHeight, this.width - 8, Math.max(0, bottomY - this.topHeight));
+    ctx.restore();
 
     this._drawPylonSection(ctx, this.x, 0, this.width, this.topHeight, true, themeObj);
     this._drawPylonSection(ctx, this.x, bottomY, this.width, this.bottomHeight, false, themeObj);
